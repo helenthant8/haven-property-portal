@@ -1,12 +1,12 @@
 # Haven Property Portal
 
-A responsive property portal for people browsing homes for sale and rent in Yangon and Mandalay. The initial release keeps the web frontend and API in separate projects; native mobile work is reserved for a later phase.
+A property portal for people browsing homes for sale and rent in Yangon and Mandalay, available as a responsive web app and a native iOS/Android app. Both clients use the same API.
 
 ## Projects
 
 - `frontend/` — React, TypeScript, Vite, Tailwind and shadcn/ui preset `b6sUdwFcm`.
 - `backend/` — Express, TypeScript, Prisma 7 and SQLite.
-- `mobile/` — reserved for later native iOS and Android development.
+- `mobile/` — Expo SDK 58, React Native, TypeScript, and Expo Router app for iOS and Android.
 
 ## Local setup
 
@@ -33,6 +33,10 @@ npm run dev
 
 Open the Vite URL (usually `http://localhost:5173`). The API defaults to `http://localhost:4000/api/v1`; set `VITE_API_BASE_URL` to change it. The API health check is `/api/v1/health`.
 
+## Native app
+
+See [mobile/README.md](mobile/README.md) for Expo setup. The app uses the same API and needs an API URL reachable from the device.
+
 ## Demo accounts
 
 All local demo accounts use `DemoPass123!`:
@@ -42,4 +46,4 @@ All local demo accounts use `DemoPass123!`:
 - Mandalay owner: `owner.mandalay@propertyportal.local`
 - Guest: `guest@propertyportal.local`
 
-These are development-only credentials and must never be used in production. Seed data is clearly marked sample inventory and uses property photographs hosted by Unsplash; sample listings are not verified real-world inventory.
+These are development-only credentials and must never be used in production. Seed data is clearly marked sample inventory and uses Unsplash-hosted property photographs; listings are for demonstration and are not verified real-world inventory.

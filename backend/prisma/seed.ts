@@ -19,6 +19,13 @@ const photos = [
   "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1600&q=85",
   "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=85",
   "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1600&q=85",
+  "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1600&q=85",
+  "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1600&q=85",
+  "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1600&q=85",
+  "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1600&q=85",
+  "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1600&q=85",
+  "https://images.unsplash.com/photo-1600121848594-d8644e57abab?auto=format&fit=crop&w=1600&q=85",
+  "https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=1600&q=85",
 ];
 const records = [
   ["Light-filled Bahan apartment", "SALE", "APARTMENT", "YANGON", "Bahan", 285000000, null, 2, 2, 1250, "Lift · Backup generator · Balcony", "PUBLISHED", 1],
@@ -36,6 +43,7 @@ const records = [
   ["Archived: older township apartment", "SALE", "APARTMENT", "YANGON", "Thingangyun", 98000000, null, 2, 1, 760, "Balcony · Parking", "ARCHIVED", 1],
 ] as const;
 
+let recordIndex = 0;
 for (const [title, transaction, propertyType, city, township, priceMmk, rentPeriod, bedrooms, bathrooms, areaAmount, amenities, status, ownerNo] of records) {
   const ownerId = users.get(ownerNo === 1 ? "owner.yangon@propertyportal.local" : "owner.mandalay@propertyportal.local")!;
   const existing = await prisma.listing.findFirst({ where: { title, ownerId } });
@@ -46,9 +54,15 @@ for (const [title, transaction, propertyType, city, township, priceMmk, rentPeri
     contactName: ownerNo === 1 ? "Aye Chan" : "Min Thu", contactPhone: ownerNo === 1 ? "+95 9 421 000 111" : "+95 9 421 000 222",
     amenities: JSON.stringify(amenities.split(" · ")),
   };
-  const image = { url: photos[ownerNo === 1 ? (title.length % 2) : 2], altText: `${title} sample property photo`, displayOrder: 0, isCover: true };
-  if (existing) await prisma.listing.update({ where: { id: existing.id }, data: { ...data, images: { deleteMany: {}, create: [image] } } });
-  else await prisma.listing.create({ data: { ...data, images: { create: [image] } } });
+  const images = Array.from({ length: 3 }, (_, imageIndex) => ({
+    url: photos[(recordIndex + imageIndex) % photos.length],
+    altText: `${title} sample property photo ${imageIndex + 1}`,
+    displayOrder: imageIndex,
+    isCover: imageIndex === 0,
+  }));
+  recordIndex++;
+  if (existing) await prisma.listing.update({ where: { id: existing.id }, data: { ...data, images: { deleteMany: {}, create: images } } });
+  else await prisma.listing.create({ data: { ...data, images: { create: images } } });
 }
 
 const categories = [

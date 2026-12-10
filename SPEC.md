@@ -2,17 +2,17 @@
 
 ## 1. Product overview
 
-Build a property portal for people in Myanmar to discover properties for sale or rent in Yangon and Mandalay. Owners can create and manage listings. Visitors can browse without an account, and registered users can save listings. Administrators can moderate listings and manage portal content.
+Build a property portal for people in Myanmar to discover properties for sale or rent in Yangon and Mandalay. Owners can create and manage listings. Visitors can browse without an account, and registered users can save listings. Administrators can archive and restore listings and manage user accounts.
 
-The initial release is a responsive web application. A mobile application is planned, but is not part of the initial implementation.
+The first release is a responsive web application backed by a versioned API. The `mobile/` folder is reserved for a later native app phase and is not part of this release.
 
 ## 2. Goals
 
 - Make it easy to browse, search, and compare properties in Yangon and Mandalay.
-- Let property owners submit accurate sale and rental listings.
-- Let owners publish listings immediately for fast first-version testing, with admin moderation available after publication.
+- Let property owners create and manage accurate sale and rental listings.
+- Let Owners publish listings immediately or save them as drafts; Admins can archive and restore listings after publication.
 - Include useful local seed data and ready-to-use demo accounts for each role.
-- Keep the codebase organized into separate frontend, backend, and future mobile projects.
+- Keep the codebase organized into separate frontend, backend, and mobile folders, with mobile deferred.
 
 ## 3. Project structure
 
@@ -21,10 +21,10 @@ The repository contains three top-level project folders:
 ```text
 frontend/   React and Vite web application
 backend/    Express API, Prisma ORM, SQLite database, migrations and seed data
-mobile/     Reserved for a future mobile application; no mobile app in the initial release
+mobile/     Reserved for a later native app phase; no app in the initial release
 ```
 
-Each active project should have its own package configuration and setup instructions. The mobile folder should contain a short README explaining that mobile development is planned for a later phase. Do not add a second backend or duplicate business rules in the frontend.
+The frontend and backend are active projects and each should have its own package configuration and setup instructions. Keep `mobile/` as a documented placeholder for now; do not add a mobile framework or app code in the web release. Do not add a second backend or duplicate business rules in either client.
 
 ## 4. Initial release scope
 
@@ -35,21 +35,20 @@ Each active project should have its own package configuration and setup instruct
 - Yangon and Mandalay as supported cities.
 - Listing search, filters, sorting, and pagination.
 - Guest, Owner, and Admin accounts, sign-in, and role-based access.
-- Owner listing creation, editing, submission, and status tracking.
-- Admin moderation and archiving of published listings.
+- Owner listing creation, editing, immediate publishing, draft saving, and status tracking.
+- Admin archiving and restoration of listings.
 - Guest favorites for signed-in Guest accounts.
-- Seeded users, listings, and categories suitable for local development and demonstration.
+- Seeded users and listings suitable for local development and demonstration.
 - Responsive web layouts for desktop and mobile-sized browsers.
 
 ### Not included in the initial release
 
-- Native iOS or Android application.
 - Payments, deposits, booking, or rental contract workflows.
-- In-app messaging, chat, or appointment scheduling.
+- In-app messaging, inquiries, chat, or appointment scheduling.
 - Maps, geocoding, or live location services.
 - Identity verification, escrow, or legal/property ownership checks.
 - Multiple currencies or cities beyond Yangon and Mandalay.
-- Production email or SMS delivery. Development flows may show a clear on-screen confirmation instead.
+- Production email or SMS delivery.
 
 ## 5. Roles and permissions
 
@@ -59,7 +58,7 @@ Browsing published listings is public and does not require an account. An authen
 | --- | --- |
 | Guest | Browse and search published listings; sign in; save and remove favorites. Cannot create listings. |
 | Owner | Guest capabilities; create and manage their own listings; publish listings immediately or save drafts; see listing status. Cannot moderate listings or edit another owner's listings. |
-| Admin | View and moderate all listings; archive or restore listings; manage users and categories; view a basic portal summary. |
+| Admin | View all listings; archive or restore listings; manage users; view a basic portal summary. |
 
 Role checks must be enforced by the backend API. Hiding controls in the frontend is not sufficient authorization.
 
@@ -70,9 +69,9 @@ Role checks must be enforced by the backend API. Hiding controls in the frontend
 - All listing prices are in Myanmar Kyat (MMK). Store amounts as integer MMK values; do not use floating-point amounts.
 - A rental listing states its rent period (monthly or yearly). A sale listing has no rent period.
 - Every listing belongs to exactly one supported city: Yangon or Mandalay.
-- Owners can publish a listing immediately or save it as a draft. Published listings are immediately public without admin approval.
+- Owners can publish a listing immediately or explicitly save it as a draft. There is no pre-publication approval step.
 - Changes an Owner makes to a published listing are immediately visible.
-- Draft and archived listings do not appear in public browse/search results. Admins can archive a published listing after moderation and restore an archived listing when appropriate.
+- Draft and archived listings do not appear in public browse/search results or public detail pages. Admins can archive and restore listings.
 
 ## 7. Core user journeys
 
@@ -86,15 +85,15 @@ Role checks must be enforced by the backend API. Hiding controls in the frontend
 ### Owner lists a property
 
 1. An Owner signs in and opens the owner dashboard.
-2. They create a draft with required property details and at least one photo.
-3. They publish the listing immediately or save it as a draft.
+2. They enter the required property details and photos.
+3. They publish the listing immediately or explicitly save it as a draft.
 4. They can see whether it is Draft, Published, or Archived. Published listing details and edits are immediately visible to the public.
 
-### Admin moderates a listing
+### Admin manages listings
 
 1. An Admin opens the listings area.
-2. They inspect any listing and can archive it if it should no longer be public, or restore it if it was archived.
-3. Archiving removes the listing from public search and detail views. It does not require a pre-publication approval step.
+2. They can archive a listing if it should no longer be public, or restore an archived listing when appropriate.
+3. Archiving removes the listing from public search and detail views. Publishing never waits for admin approval.
 
 ## 8. Property information
 
@@ -132,7 +131,7 @@ Do not require a precise street address. Public detail pages may show township a
 - Sign-in and account registration pages. Public registration may create Guest accounts; Owner accounts may be created through an Owner registration option.
 - Guest favorites page.
 - Owner dashboard with listing statuses and create/edit listing forms.
-- Admin dashboard with listing moderation actions, user list, and category management.
+- Admin dashboard with listing archive/restore actions, user list, and a basic portal summary.
 
 ### Search behavior
 
@@ -166,10 +165,10 @@ Do not require a precise street address. Public detail pages may show township a
 ### Suggested domain entities
 
 - `User`: email, password hash, display name, role, phone (optional), created/updated timestamps, active state.
-- `Listing`: owner, title, description, transaction type, property type, city, township, address text (optional), price MMK, rent period (optional), bedrooms/bathrooms/area (optional), status, admin feedback (optional), timestamps.
+- `Listing`: owner, title, description, transaction type, property type, city, township, address text (optional), price MMK, rent period (optional), bedrooms/bathrooms/area (optional), status, timestamps.
 - `ListingImage`: listing, stored image path/URL, alt text, display order, cover flag.
 - `Favorite`: user and listing association with a unique constraint per pair.
-- `Category` or equivalent enumerations for property type, city, transaction type, and status.
+- Use enumerations or validated values for property type, city, transaction type, rent period, and listing status.
 
 Use Prisma migrations for schema changes and a repeatable seed command for development data. Deleting a user or listing must not leave invalid favorites or image relations.
 
@@ -180,7 +179,7 @@ Use Prisma migrations for schema changes and a repeatable seed command for devel
 - `POST /api/v1/auth/register`, `POST /api/v1/auth/login`, `POST /api/v1/auth/logout`, `GET /api/v1/auth/me`.
 - `GET /api/v1/favorites`, `POST /api/v1/favorites/:listingId`, `DELETE /api/v1/favorites/:listingId` — Guest and higher.
 - `GET /api/v1/owner/listings`, `POST /api/v1/owner/listings`, `GET /api/v1/owner/listings/:id`, `PATCH /api/v1/owner/listings/:id` — Owner and Admin as appropriate. Owners can choose to save a new listing as a draft; otherwise it is published immediately.
-- Admin endpoints to browse all listings, archive/restore listings, and manage users/categories.
+- Admin endpoints to browse all listings, archive/restore listings, manage users, and view a basic portal summary.
 - `GET /api/v1/health` — development and deployment health check without sensitive information.
 
 ## 11. Demo accounts and seed data
@@ -194,7 +193,7 @@ The backend seed command must create the following local demo accounts. Use the 
 | Owner | `owner.mandalay@propertyportal.local` | `DemoPass123!` |
 | Guest | `guest@propertyportal.local` | `DemoPass123!` |
 
-The seed is repeatable and safe to run more than once: it should update or skip existing demo records rather than create duplicates. It should include at least 10 realistic sample listings across both cities, covering sale and rental listings and all four property types. Include mostly published listings, plus owner drafts and at least one archived listing so public browse, owner dashboard, and admin moderation screens all have useful data. Use clearly marked local sample images or stable placeholder assets; do not rely on private or copyright-sensitive images. Include representative townships such as Bahan, Kamayut, and Thingangyun in Yangon and Chanayethazan, Mahaaungmyay, and Chanmyathazi in Mandalay.
+The seed is repeatable and safe to run more than once: it should update or skip existing demo records rather than create duplicates. It should include at least 10 realistic sample listings across both cities, covering sale and rental listings and all four property types. Include mostly published listings, plus owner drafts and at least one archived listing so public browse, owner dashboard, and admin listing screens all have useful data. Use clearly marked local sample images or stable placeholder assets; do not rely on private or copyright-sensitive images. Include representative townships such as Bahan, Kamayut, and Thingangyun in Yangon and Chanayethazan, Mahaaungmyay, and Chanmyathazi in Mandalay.
 
 Seed examples should use plausible MMK amounts and rent periods, meaningful descriptions, and a variety of bedrooms, areas, and amenities. Seeded demo data is for development only and must not be presented as verified real-world property inventory.
 
@@ -211,20 +210,21 @@ Seed examples should use plausible MMK amounts and rent periods, meaningful desc
 
 The initial release is ready for review when:
 
-1. The repository has separate `frontend/`, `backend/`, and `mobile/` folders, with mobile explicitly reserved for later.
+1. The repository has separate `frontend/`, `backend/`, and `mobile/` folders.
 2. The frontend runs as a Vite React TypeScript application and uses the specified shadcn/ui preset.
 3. The backend runs as an Express TypeScript API using Prisma ORM 7 and SQLite, with migrations and a repeatable seed command.
 4. Public users can browse published sale and rental listings in Yangon and Mandalay, search, filter, sort, paginate, and open details.
 5. The four listed demo accounts can sign in and demonstrate Admin, Owner, and Guest permissions.
-6. Owners can publish listings immediately or save drafts, and can edit their own listings; Admins can archive and restore listings.
+6. Owners can publish listings immediately or save drafts, and can edit their own listings; Admins can archive and restore listings. No pre-publication approval is required.
 7. Guest accounts can save and remove favorites, while unauthenticated users can still browse.
 8. Seed data contains at least 10 sample listings covering both cities, both transaction types, all property types, and the principal listing statuses.
 9. Role and ownership rules are enforced by the backend, and setup documentation explains local startup, migrations, seeding, and demo credentials.
+10. The `mobile/` folder remains a documented placeholder; no native app is required for the initial release.
 
 ## 14. Implementation decisions to retain
 
 - Use MMK as the single initial currency.
 - Treat Sale and Rent as listing transaction types; Buy and Rent are the public search actions, and Sell/List for sale is an Owner action.
 - Publish new listings and Owner edits immediately unless the Owner explicitly saves the listing as a draft; allow Admins to archive or restore listings.
-- Keep native mobile development for a later phase while preserving the separate `mobile/` folder.
+- Keep the initial release web-only. Do not add payments, in-app messaging, bookings, maps, identity checks, or production email/SMS.
 - Keep the API versioned and independent from frontend implementation details.

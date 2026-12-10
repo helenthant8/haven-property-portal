@@ -1,0 +1,15 @@
+{
+  "expo": {
+    "name": "Haven",
+    "slug": "haven-property-portal",
+    "scheme": "haven",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "plugins": ["expo-router"],
+    "experiments": { "typedRoutes": true },
+    "ios": { "supportsTablet": true, "bundleIdentifier": "com.haven.propertyportal" },
+    "android": { "package": "com.haven.propertyportal", "edgeToEdgeEnabled": true }
+  }
+}
