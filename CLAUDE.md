@@ -1,5 +1,5 @@
 # Claude Code instructions
 
-Follow the repository-wide instructions in [`AGENTS.md`](AGENTS.md) for all work in this project. That file is the canonical source for project context, product rules, security requirements, workflows, and local development commands.
+Before doing any work, read [`AGENTS.md`](AGENTS.md). It is the canonical source for project context, product and security rules, React/frontend practices, workflows, and local development commands.
 
-Read `AGENTS.md` before making changes, along with any more specific `AGENTS.md` instructions in the directory you are working in. Keep project-specific guidance in `AGENTS.md` so all coding agents use the same rules; use this file only as the Claude Code entry point.
+Also read any more specific `AGENTS.md` in the directory you are working in. Keep shared project guidance in `AGENTS.md` so all coding agents follow the same rules; use this file only as the Claude Code entry point.

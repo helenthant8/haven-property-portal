@@ -21,6 +21,23 @@ These instructions apply to the whole repository. Read this file before making c
 - Keep accessibility and responsive behavior in mind: use semantic controls, associated form labels, keyboard-accessible interactions, visible focus, and useful image alt text.
 - When editing Burmese UI translations or adding Burmese interface strings, follow `.agents/skills/burmese-translation/SKILL.md`.
 
+## React and frontend practices
+
+These rules apply to `frontend/` and its React 19, TypeScript, Vite, React Router, Tailwind CSS 4, and shadcn/ui stack.
+
+- Use function components and React hooks. Keep components focused on one UI responsibility, and extract repeated or independently understandable UI into nearby components instead of growing a single page or `App.tsx` indefinitely.
+- Type component props and API data explicitly. Reuse shared domain types from the frontend API layer; avoid `any`, unsafe casts, non-null assertions, and duplicated API shapes. Narrow unknown or optional values before using them.
+- Keep state as close as practical to the components that own it. Derive values from existing props/state during render rather than storing redundant state or synchronizing it with effects. Use `useMemo` and `useCallback` only when they prevent a measured or clear performance issue or stabilize a required dependency.
+- Use effects to synchronize with external systems such as network requests, browser APIs, subscriptions, or timers. Include every reactive dependency, clean up subscriptions/timers, and prevent stale requests from updating state when inputs change or a component unmounts. Do not use effects for ordinary calculations or event-driven work.
+- Keep HTTP calls, API base URL handling, and response/error parsing in the existing API layer (`frontend/src/api.ts`). Pages should handle user-facing loading, empty, validation, and error states; do not silently swallow failures that a user needs to understand.
+- Use React Router links and navigation for route changes. Keep shareable search/filter/page state in URL search parameters where appropriate, and use router APIs rather than reading or changing `window.location` directly.
+- Give mapped elements stable keys from their data. Do not use array indexes when items can be inserted, removed, filtered, or reordered.
+- Use native HTML controls and semantic elements first. Provide labels, accessible names for icon-only buttons, keyboard operation, visible focus, meaningful image alt text, and appropriate disabled/loading states. Do not use clickable `div` or `span` elements as controls.
+- Prefer existing shadcn/ui components and shared styles where suitable. Use Tailwind utilities and the project's CSS conventions; avoid adding a styling system, component library, or dependency for a local need.
+- Keep presentation and domain rules separate. The frontend may guide input and display validation feedback, but the backend remains authoritative for validation, permissions, and business rules.
+- Preserve localization behavior: user-facing strings belong in the existing locale/i18n flow. For Burmese UI translations or new Burmese strings, follow `.agents/skills/burmese-translation/SKILL.md`.
+- Keep the interface responsive and cover the product's loading, empty, validation, and error states. Follow the relevant `SPEC.md` acceptance criteria before changing user-visible behavior.
+
 ## Product and domain rules
 
 - The supported cities are Yangon and Mandalay. The initial currency is MMK; store prices as integer Kyat amounts, not floating-point values.
