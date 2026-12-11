@@ -1,6 +1,6 @@
 # Haven Property Portal
 
-A property portal for people browsing homes for sale and rent in Yangon and Mandalay, available as a responsive web app and a native iOS/Android app. Both clients use the same API.
+A property portal for people browsing homes for sale and rent in Myanmar:Yangon & Mandalay , Thailand, UAE, Oman, Germany, USA available as a responsive web app and a native iOS/Android app. Both clients use the same API.
 
 ## Projects
 
