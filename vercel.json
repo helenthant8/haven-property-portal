@@ -2,5 +2,8 @@
   "framework": "vite",
   "installCommand": "npm ci --prefix frontend && npm ci --prefix backend",
   "buildCommand": "npm run prisma:generate --prefix backend && if [ \"$VERCEL_ENV\" = \"production\" ]; then npm run db:migrate:deploy --prefix backend; fi && npm run build --prefix backend && npm run build --prefix frontend",
-  "outputDirectory": "frontend/dist"
+  "outputDirectory": "frontend/dist",
+  "rewrites": [
+    { "source": "/api/:path*", "destination": "/api/index" }
+  ]
 }
