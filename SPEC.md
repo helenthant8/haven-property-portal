@@ -40,12 +40,14 @@ The frontend, backend, and mobile app are active projects, each with its own pac
 - Guest favorites for signed-in Guest accounts.
 - Seeded users and listings suitable for local development and demonstration.
 - Responsive web layouts for desktop and mobile-sized browsers.
+- A web customer support chat widget with clearly labeled example Q&A answers.
 - Native iOS and Android app for browsing, search, listing details, accounts, favorites, owner listing management, and admin listing moderation.
 
 ### Not included in the initial release
 
 - Payments, deposits, booking, or rental contract workflows.
-- In-app messaging, inquiries, chat, or appointment scheduling.
+- Property owner messaging, inquiries, or appointment scheduling.
+- Live customer support, agent handoff, persistence, and AI/model-backed responses.
 - Maps, geocoding, or live location services.
 - Identity verification, escrow, or legal/property ownership checks.
 - Multiple currencies or cities beyond Yangon and Mandalay.
@@ -133,6 +135,7 @@ Do not require a precise street address. Public detail pages may show township a
 - Guest favorites page.
 - Owner dashboard with listing statuses and create/edit listing forms.
 - Admin dashboard with listing archive/restore actions, user list, and a basic portal summary.
+- A sitewide support chat widget that answers a small set of common portal questions from local example Q&A. It must identify itself as a demo, make clear that no support agent is connected, and provide a useful fallback for unmatched questions. Do not send chat content to an API or model.
 
 ### Search behavior
 
@@ -236,4 +239,5 @@ The initial release is ready for review when:
 - Treat Sale and Rent as listing transaction types; Buy and Rent are the public search actions, and Sell/List for sale is an Owner action.
 - Publish new listings and Owner edits immediately unless the Owner explicitly saves the listing as a draft; allow Admins to archive or restore listings.
 - Keep payments, in-app messaging, bookings, maps, identity checks, and production email/SMS outside the initial release.
+- Keep customer support chat as a local example Q&A experience until a separately scoped support service is added; do not imply live assistance or model integration.
 - Keep the API versioned and independent from frontend implementation details.
