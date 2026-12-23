@@ -54,7 +54,7 @@ for (const [title, transaction, propertyType, city, township, priceMmk, rentPeri
     contactName: ownerNo === 1 ? "Aye Chan" : "Min Thu", contactPhone: ownerNo === 1 ? "+95 9 421 000 111" : "+95 9 421 000 222",
     amenities: JSON.stringify(amenities.split(" · ")),
   };
-  const images = Array.from({ length: 3 }, (_, imageIndex) => ({
+  const images = Array.from({ length: 5 }, (_, imageIndex) => ({
     url: photos[(recordIndex + imageIndex) % photos.length],
     altText: `${title} sample property photo ${imageIndex + 1}`,
     displayOrder: imageIndex,

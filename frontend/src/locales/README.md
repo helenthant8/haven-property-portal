@@ -4,17 +4,11 @@ Edit the JSON files in this folder to write or correct the interface text:
 
 - `en.json` — English
 - `my.json` — Burmese (Myanmar)
+- `ar.json` — Arabic
 - `zh.json` — Chinese
 - `de.json` — German
-- `ar.json` — Arabic
-- `th.json` — Thai
+- `fr.json` — French
 
-Each English phrase is a lookup key. Change its **value** to edit the displayed copy; keep the key unchanged so the app can find the translation. For example:
+Each English phrase is a lookup key. Edit its **value** in the language JSON file to write or correct that translation; keep the key unchanged so the app can find it. If you update English wording, synchronize that key in every catalog. Blank or missing values display the English value. Burmese values are yours to author and correct. French, Arabic, and German start blank for you to translate; Chinese translations are editable too. The retained `th.json` is not used by the app.
 
-```json
-{
-  "Find a home": "Write your translation here"
-}
-```
-
-Arabic, German, and Thai values are blank until you write them. Blank or missing translations display the English value from `en.json`. Keep the JSON valid: use double quotes, escape any quotes inside text, and put commas between entries.
+Keep the JSON valid: use double quotes, escape any quotes inside text, and put commas between entries. See `.agents/skills/portal-localization/SKILL.md` for the project workflow and language-specific guidance.

@@ -23,3 +23,5 @@ backend/src/generated/prisma/
 Thumbs.db
 .vscode/
 .idea/
+.deployment-tools/doctl.exe
+mobile/android/app/debug.keystore

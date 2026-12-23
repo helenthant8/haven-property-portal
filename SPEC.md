@@ -4,7 +4,7 @@
 
 Build a property portal for people in Myanmar to discover properties for sale or rent in Yangon and Mandalay. Owners can create and manage listings. Visitors can browse without an account, and registered users can save listings. Administrators can archive and restore listings and manage user accounts.
 
-The first release is a responsive web application backed by a versioned API. The `mobile/` folder is reserved for a later native app phase and is not part of this release.
+The product includes a responsive web application and a native iOS/Android app backed by the same versioned API.
 
 ## 2. Goals
 
@@ -12,7 +12,7 @@ The first release is a responsive web application backed by a versioned API. The
 - Let property owners create and manage accurate sale and rental listings.
 - Let Owners publish listings immediately or save them as drafts; Admins can archive and restore listings after publication.
 - Include useful local seed data and ready-to-use demo accounts for each role.
-- Keep the codebase organized into separate frontend, backend, and mobile folders, with mobile deferred.
+- Keep the codebase organized into separate frontend, backend, and mobile folders. Both clients use the same API and backend rules.
 
 ## 3. Project structure
 
@@ -21,10 +21,10 @@ The repository contains three top-level project folders:
 ```text
 frontend/   React and Vite web application
 backend/    Express API, Prisma ORM, SQLite database, migrations and seed data
-mobile/     Reserved for a later native app phase; no app in the initial release
+mobile/     Expo and React Native app for iOS and Android
 ```
 
-The frontend and backend are active projects and each should have its own package configuration and setup instructions. Keep `mobile/` as a documented placeholder for now; do not add a mobile framework or app code in the web release. Do not add a second backend or duplicate business rules in either client.
+The frontend, backend, and mobile app are active projects, each with its own package configuration and setup instructions. Do not add a second backend or duplicate business rules in either client.
 
 ## 4. Initial release scope
 
@@ -40,6 +40,7 @@ The frontend and backend are active projects and each should have its own packag
 - Guest favorites for signed-in Guest accounts.
 - Seeded users and listings suitable for local development and demonstration.
 - Responsive web layouts for desktop and mobile-sized browsers.
+- Native iOS and Android app for browsing, search, listing details, accounts, favorites, owner listing management, and admin listing moderation.
 
 ### Not included in the initial release
 
@@ -140,6 +141,14 @@ Do not require a precise street address. Public detail pages may show township a
 - Combine filters rather than treating them as mutually exclusive.
 - Provide a useful no-results state with a way to clear filters.
 
+## 9A. Native mobile application
+
+- Use Expo, React Native, TypeScript, and Expo Router. Keep the Expo SDK and its React Native version aligned with the current stable Expo release.
+- Use the existing Express API. Do not add a second backend or duplicate server-side validation, authorization, or listing rules in the app.
+- Support public browsing and search, listing details and owner contact, account sign-in/registration, Guest favorites, Owner listing creation/editing and drafts, and Admin listing archive/restore with a basic portal summary.
+- Configure the API base URL for the runtime environment. Physical devices must use an API address reachable over the local network during development; production traffic must use HTTPS.
+- Keep mobile controls accessible and provide loading, empty, validation, and error states.
+
 ## 10. Backend requirements
 
 ### Technology and API
@@ -219,12 +228,12 @@ The initial release is ready for review when:
 7. Guest accounts can save and remove favorites, while unauthenticated users can still browse.
 8. Seed data contains at least 10 sample listings covering both cities, both transaction types, all property types, and the principal listing statuses.
 9. Role and ownership rules are enforced by the backend, and setup documentation explains local startup, migrations, seeding, and demo credentials.
-10. The `mobile/` folder remains a documented placeholder; no native app is required for the initial release.
+10. The Expo mobile app uses the existing API for its supported browse, account, favorite, owner, and admin flows, and its README documents device setup.
 
 ## 14. Implementation decisions to retain
 
 - Use MMK as the single initial currency.
 - Treat Sale and Rent as listing transaction types; Buy and Rent are the public search actions, and Sell/List for sale is an Owner action.
 - Publish new listings and Owner edits immediately unless the Owner explicitly saves the listing as a draft; allow Admins to archive or restore listings.
-- Keep the initial release web-only. Do not add payments, in-app messaging, bookings, maps, identity checks, or production email/SMS.
+- Keep payments, in-app messaging, bookings, maps, identity checks, and production email/SMS outside the initial release.
 - Keep the API versioned and independent from frontend implementation details.

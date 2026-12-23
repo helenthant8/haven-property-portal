@@ -7,7 +7,7 @@ These instructions apply to the whole repository. Read this file before making c
 - This is Haven, a property portal for browsing homes for sale or rent in Yangon and Mandalay.
 - `frontend/` is the React 19, TypeScript, Vite web application. It uses Tailwind CSS 4 and shadcn/ui conventions.
 - `backend/` is the Node.js, Express 5, TypeScript API. It uses Prisma 7 and SQLite for local development.
-- `mobile/` is reserved for a later native app phase. Do not build a mobile app as part of the current web release.
+- `mobile/` is the Expo and React Native app for iOS and Android. It uses the same versioned API as the web app; do not add a second backend or move authoritative business rules into either client.
 - `SPEC.md` is the product and acceptance specification. Read the relevant sections before changing user-facing behavior or domain rules. Keep `README.md` and the project READMEs accurate when setup or architecture changes.
 
 ## Working in this repository
@@ -19,7 +19,8 @@ These instructions apply to the whole repository. Read this file before making c
 - Keep environment-specific values and secrets in environment variables. Update `.env.example` with placeholder values when configuration changes; never commit real credentials, local database contents, or production secrets.
 - Treat demo accounts and seeded listings as local development data only. Do not present seeded inventory as verified real properties.
 - Keep accessibility and responsive behavior in mind: use semantic controls, associated form labels, keyboard-accessible interactions, visible focus, and useful image alt text.
-- When editing Burmese UI translations or adding Burmese interface strings, follow `.agents/skills/burmese-translation/SKILL.md`.
+- When editing project UI translations in any supported language, follow `.agents/skills/portal-localization/SKILL.md`.
+- When editing Burmese UI translations or adding Burmese interface strings, also follow `.agents/skills/burmese-translation/SKILL.md`.
 
 ## React and frontend practices
 
@@ -35,8 +36,19 @@ These rules apply to `frontend/` and its React 19, TypeScript, Vite, React Route
 - Use native HTML controls and semantic elements first. Provide labels, accessible names for icon-only buttons, keyboard operation, visible focus, meaningful image alt text, and appropriate disabled/loading states. Do not use clickable `div` or `span` elements as controls.
 - Prefer existing shadcn/ui components and shared styles where suitable. Use Tailwind utilities and the project's CSS conventions; avoid adding a styling system, component library, or dependency for a local need.
 - Keep presentation and domain rules separate. The frontend may guide input and display validation feedback, but the backend remains authoritative for validation, permissions, and business rules.
-- Preserve localization behavior: user-facing strings belong in the existing locale/i18n flow. For Burmese UI translations or new Burmese strings, follow `.agents/skills/burmese-translation/SKILL.md`.
+- Preserve localization behavior: user-facing strings belong in the existing locale/i18n flow. Follow `.agents/skills/portal-localization/SKILL.md`; for Burmese UI translations, also follow `.agents/skills/burmese-translation/SKILL.md`.
 - Keep the interface responsive and cover the product's loading, empty, validation, and error states. Follow the relevant `SPEC.md` acceptance criteria before changing user-visible behavior.
+
+## React Native and mobile practices
+
+These rules apply to `mobile/` and its Expo SDK 58, React Native, TypeScript, and Expo Router stack.
+
+- Use Expo Router for navigation and follow the existing route and layout structure under `mobile/src/app/`.
+- Reuse the existing mobile API and session layers (`mobile/src/api.ts` and `mobile/src/session.tsx`). Keep requests pointed at the configured `EXPO_PUBLIC_API_BASE_URL`; do not hard-code machine-specific or production URLs.
+- The API is authoritative for validation, authentication, authorization, ownership, and listing rules. Preserve the existing cookie-based session behavior and do not expose credentials or tokens in app storage or logs.
+- Build native screens with React Native primitives and the existing shared UI helpers. Keep controls accessible, touch targets usable, and layouts readable across supported device sizes; provide loading, empty, validation, and error states.
+- Keep platform-specific configuration in Expo config and document required environment variables in `mobile/README.md`. Use HTTPS for production API traffic.
+- Check the relevant `SPEC.md` mobile requirements before changing mobile behavior. Keep the mobile README accurate when setup or supported flows change.
 
 ## Product and domain rules
 
@@ -80,7 +92,16 @@ cp .env.example .env
 npm run dev
 ```
 
-The frontend's production build is `npm run build` in `frontend/`; the API TypeScript build is `npm run build` in `backend/`. Use the existing scripts rather than inventing alternate setup commands. Do not run tests or builds unless the user asks for verification or they are necessary to complete the requested change.
+Mobile (`mobile/`):
+
+```sh
+npm install
+npx expo start
+```
+
+Use Node.js 22.13 or newer for Expo SDK 58. Set `EXPO_PUBLIC_API_BASE_URL` to the versioned API URL reachable from the device, as described in `mobile/README.md`.
+
+The frontend's production build is `npm run build` in `frontend/`; the API TypeScript build is `npm run build` in `backend/`; mobile type checking is `npm run typecheck` in `mobile/`. Use the existing scripts rather than inventing alternate setup commands. Do not run tests or builds unless the user asks for verification or they are necessary to complete the requested change.
 
 ## Before finishing
 

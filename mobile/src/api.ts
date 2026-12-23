@@ -11,6 +11,19 @@ export type Listing = {
 
 const API = process.env.EXPO_PUBLIC_API_BASE_URL ?? "http://localhost:4000/api/v1";
 
+export function mobileImageUri(uri: string): string {
+  try {
+    const imageUrl = new URL(uri);
+    if (imageUrl.hostname === "images.unsplash.com" && imageUrl.searchParams.get("auto") === "format") {
+      imageUrl.searchParams.delete("auto");
+      imageUrl.searchParams.set("fm", "jpg");
+    }
+    return imageUrl.toString();
+  } catch {
+    return uri;
+  }
+}
+
 export async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
   let response: Response;
   try {

@@ -1,6 +1,6 @@
 # Haven Property Portal
 
-A property portal for people browsing homes for sale and rent in Myanmar:Yangon & Mandalay , Thailand, UAE, Oman, Germany, USA available as a responsive web app and a native iOS/Android app. Both clients use the same API.
+A property portal for homes for sale and rent in Yangon and Mandalay, with listings across Thailand, the UAE, Oman, Germany, and the USA. It is available as a responsive web app and native iOS/Android apps; both clients use the same API.
 
 ## Projects
 
@@ -10,7 +10,7 @@ A property portal for people browsing homes for sale and rent in Myanmar:Yangon 
 
 ## Local setup
 
-Use Node.js 20 or newer. In one terminal:
+Use Node.js 20 or newer for the API and web app. Expo SDK 58 in `mobile/` requires Node.js 22.13 or newer. In one terminal:
 
 ```sh
 cd backend
