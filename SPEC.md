@@ -20,7 +20,7 @@ The repository contains three top-level project folders:
 
 ```text
 frontend/   React and Vite web application
-backend/    Express API, Prisma ORM, SQLite database, migrations and seed data
+backend/    Express API, Prisma ORM, PostgreSQL database, migrations and seed data
 mobile/     Expo and React Native app for iOS and Android
 ```
 
@@ -157,7 +157,7 @@ Do not require a precise street address. Public detail pages may show township a
 ### Technology and API
 
 - Node.js with Express and TypeScript.
-- Prisma ORM 7 with SQLite for the initial local database.
+- Prisma ORM 7 with PostgreSQL for local and production databases; use a managed PostgreSQL provider for serverless deployment.
 - Expose a versioned JSON REST API under `/api/v1`.
 - Validate request bodies, query parameters, and path identifiers on the server.
 - Use consistent JSON error responses with appropriate HTTP status codes.

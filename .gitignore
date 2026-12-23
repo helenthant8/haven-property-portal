@@ -25,3 +25,4 @@ Thumbs.db
 .idea/
 .deployment-tools/doctl.exe
 mobile/android/app/debug.keystore
+.vercel

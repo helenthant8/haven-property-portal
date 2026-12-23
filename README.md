@@ -5,7 +5,7 @@ A property portal for homes for sale and rent in Yangon and Mandalay, with listi
 ## Projects
 
 - `frontend/` — React, TypeScript, Vite, Tailwind and shadcn/ui preset `b6sUdwFcm`.
-- `backend/` — Express, TypeScript, Prisma 7 and SQLite.
+- `backend/` — Express, TypeScript, Prisma 7 and PostgreSQL.
 - `mobile/` — Expo SDK 58, React Native, TypeScript, and Expo Router app for iOS and Android.
 
 ## Local setup
@@ -31,7 +31,11 @@ cp .env.example .env
 npm run dev
 ```
 
-Open the Vite URL (usually `http://localhost:5173`). The API defaults to `http://localhost:4000/api/v1`; set `VITE_API_BASE_URL` to change it. The API health check is `/api/v1/health`.
+Open the Vite URL (usually `http://localhost:5173`). The API defaults to `http://localhost:4000/api/v1` in local development and `/api/v1` in production. The API health check is `/api/v1/health`.
+
+## Vercel deployment
+
+The repository-root `vercel.json` builds the Vite frontend and exposes the Express API through a Node.js function. Connect managed PostgreSQL credentials in the Vercel Production environment. Production builds apply the checked-in Prisma migration; preview builds do not run production migrations. Do not use the shared demo seed accounts in production.
 
 ## Native app
 

@@ -1,4 +1,4 @@
-const API = import.meta.env.VITE_API_BASE_URL ?? "http://localhost:4000/api/v1";
+const API = import.meta.env.VITE_API_BASE_URL ?? (import.meta.env.DEV ? "http://localhost:4000/api/v1" : "/api/v1");
 export type User = { id: string; email: string; displayName: string; role: "GUEST" | "OWNER" | "ADMIN"; phone?: string | null };
 export type Listing = { id: string; title: string; description: string; transaction: "SALE" | "RENT"; propertyType: "APARTMENT" | "HOUSE" | "LAND" | "COMMERCIAL"; city: "YANGON" | "MANDALAY"; township: string; addressText?: string | null; priceMmk: number; rentPeriod?: "MONTHLY" | "YEARLY" | null; bedrooms?: number | null; bathrooms?: number | null; areaAmount?: number | null; areaUnit?: string | null; amenities: string[]; status: "DRAFT" | "PUBLISHED" | "ARCHIVED"; images: { id: string; url: string; altText: string; isCover: boolean }[]; owner?: { displayName: string }; contactName: string; contactPhone: string; createdAt: string };
 export class ApiError extends Error { status: number; constructor(message: string, status = 500) { super(message); this.status = status; } }
